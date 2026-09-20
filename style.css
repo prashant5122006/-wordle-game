@@ -8,6 +8,47 @@ body {
   touch-action: manipulation;
 }
 
+/* Custom Color Utilities for HTML elements */
+.border-custom-border {
+  border-color: #3a3a3c;
+}
+
+.modal-content {
+  background-color: #121213;
+  border: 1px solid #3a3a3c;
+}
+
+.text-color-green {
+  color: #538d4e;
+}
+
+.text-color-yellow {
+  color: #b59f3b;
+}
+
+/* Mode Button Themes */
+.mode-btn-green {
+  background-color: #538d4e;
+}
+.mode-btn-green:hover {
+  background-color: #467742;
+}
+
+.mode-btn-yellow {
+  background-color: #b59f3b;
+}
+.mode-btn-yellow:hover {
+  background-color: #998631;
+}
+
+.mode-btn-gray {
+  background-color: #818384;
+}
+.mode-btn-gray:hover {
+  background-color: #68696a;
+}
+
+/* Game Tiles */
 .tile {
   width: 100%;
   aspect-ratio: 1;
@@ -71,6 +112,7 @@ body {
   40%, 80% { transform: translateX(8px); }
 }
 
+/* Keyboard */
 .key {
   background-color: #818384;
   color: #ffffff;
@@ -101,6 +143,7 @@ body {
 .key[data-state="present"] { background-color: #b59f3b !important; }
 .key[data-state="absent"] { background-color: #3a3a3c !important; opacity: 0.5; }
 
+/* Toast Notification */
 #toast {
   position: fixed;
   top: 70px;
@@ -124,6 +167,7 @@ body {
   transform: translateX(-50%) translateY(0);
 }
 
+/* Modal */
 .modal {
   display: none;
   position: fixed;

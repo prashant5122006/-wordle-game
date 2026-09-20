@@ -12,6 +12,7 @@
 </head>
 <body class="min-h-[100dvh] flex flex-col justify-between items-center max-w-lg mx-auto px-4 py-3 select-none">
 
+  <!-- Toast Notification -->
   <div id="toast">Not in word list</div>
 
   <!-- Start Screen -->
@@ -22,13 +23,13 @@
     </div>
 
     <div class="w-full space-y-4 max-w-xs">
-      <button data-length="5" class="mode-btn w-full py-4 bg-[#538d4e] hover:bg-[#467742] text-white font-bold rounded-lg text-lg shadow-lg transition transform active:scale-95">
+      <button data-length="5" class="mode-btn mode-btn-green w-full py-4 text-white font-bold rounded-lg text-lg shadow-lg transition transform active:scale-95">
         5 Letters (Classic)
       </button>
-      <button data-length="6" class="mode-btn w-full py-4 bg-[#b59f3b] hover:bg-[#998631] text-white font-bold rounded-lg text-lg shadow-lg transition transform active:scale-95">
+      <button data-length="6" class="mode-btn mode-btn-yellow w-full py-4 text-white font-bold rounded-lg text-lg shadow-lg transition transform active:scale-95">
         6 Letters (Medium)
       </button>
-      <button data-length="10" class="mode-btn w-full py-4 bg-[#818384] hover:bg-[#68696a] text-white font-bold rounded-lg text-lg shadow-lg transition transform active:scale-95">
+      <button data-length="10" class="mode-btn mode-btn-gray w-full py-4 text-white font-bold rounded-lg text-lg shadow-lg transition transform active:scale-95">
         10 Letters (Hard)
       </button>
     </div>
@@ -36,7 +37,7 @@
 
   <!-- Game Screen -->
   <div id="game-screen" class="w-full flex flex-col h-[100dvh] max-h-[850px] hidden justify-between flex-1">
-    <header class="flex items-center justify-between py-2 border-b border-[#3a3a3c] mb-2 shrink-0">
+    <header class="flex items-center justify-between py-2 border-b border-custom-border mb-2 shrink-0">
       <button id="back-btn" class="p-2 text-gray-400 hover:text-white rounded-lg transition" title="Back to Menu">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
       </button>
@@ -62,15 +63,15 @@
 
   <!-- Modal -->
   <div id="modal" class="modal px-4">
-    <div class="bg-[#121213] border border-[#3a3a3c] max-w-sm w-full p-6 rounded-xl shadow-2xl relative space-y-4">
+    <div class="modal-content max-w-sm w-full p-6 rounded-xl shadow-2xl relative space-y-4">
       <button id="close-modal" class="absolute top-4 right-4 text-gray-400 hover:text-white font-bold text-xl p-1">&times;</button>
-      <h2 class="text-xl font-extrabold border-b border-[#3a3a3c] pb-2">How to Play</h2>
+      <h2 class="text-xl font-extrabold border-b border-custom-border pb-2">How to Play</h2>
       <p id="modal-subtitle" class="text-sm text-gray-300">Guess the secret word in 6 tries.</p>
       <ul class="text-xs text-gray-400 space-y-2 list-disc list-inside leading-relaxed">
         <li>Each guess must be a valid English word.</li>
         <li>The color of tiles will change to show how close your guess was.</li>
-        <li><strong class="text-[#538d4e]">Green:</strong> Letter is in the word and in the correct spot.</li>
-        <li><strong class="text-[#b59f3b]">Yellow:</strong> Letter is in the word but in the wrong spot.</li>
+        <li><strong class="text-color-green">Green:</strong> Letter is in the word and in the correct spot.</li>
+        <li><strong class="text-color-yellow">Yellow:</strong> Letter is in the word but in the wrong spot.</li>
         <li><strong class="text-gray-400">Gray:</strong> Letter is not in the word in any spot.</li>
       </ul>
     </div>

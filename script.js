@@ -24,23 +24,16 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const VALID_DICTIONARY_5 = [
-    "SOUND", "WEARY", "PILLS", "VAGUE", "APPLE", "BEACH", "BRAIN", "BREAD", "BRUSH",
-    "CHAIR", "CHEST", "CLOCK", "CLOUD", "DANCE", "DREAM", "DRIVE", "EARTH", "FLAME",
-    "FRUIT", "GLASS", "GREEN", "HEART", "HOUSE", "JUICE", "LIGHT", "MONEY", "MUSIC",
-    "PARTY", "PLANT", "RADIO", "RIVER", "SMILE", "SPACE", "STONE", "TABLE", "TRAIN",
-    "WATER", "WORLD", "YOUTH", "ZEBRA", "SMART", "MOUSE", "CRANE", "SLATE", "AUDIO",
-    "ADIEU", "RAISE", "ARISE", "TIGER", "LION", "HAPPY", "SWEET", "CANDY", "STORM",
-    "SHINE", "SHARK", "WHALE", "POWER", "GRAPE", "LEMON", "PLUM", "PEACH", "MANGO",
-    "BERRY", "MELON", "OLIVE", "HORSE", "SNAKE", "RABBIT", "GUESS", "MATCH", "SCORE",
-    "LEVEL", "SPEED", "TRAIL", "BOUND", "ROUND", "POUND", "FOUND", "GAUNT", "PLUMP",
-    "BLUNT", "SHARP", "GREAT", "GRAND", "SHINE", "SKIRT", "SHIRT", "TOWEL", "PLATE",
-    "GLASS", "SPOON", "FORK", "KNIFE", "SHEET", "BLANK", "STORM", "CLOUD", "OCEAN",
-    "BEACH", "COAST", "SHORE", "RIVER", "POND", "LAKE", "STREAM", "VALLEY", "MOUNT",
-    "PLAIN", "FIELD", "FOREST", "PLANT", "FLOWER", "TREE", "GRASS", "ROOTS", "FRUIT",
-    "STEAK", "ROAST", "BAKE", "FRY", "BOIL", "COOK", "CHEF", "SERVE", "TASTE", "SMELL",
-    "TOUCH", "SIGHT", "SOUND", "AUDIO", "VOICE", "SPEAK", "TALK", "SHOUT", "WHISP",
-    "WRITE", "READ", "TEXT", "PAPER", "PENCIL", "PAINT", "BRUSH", "COLOR", "SHADE",
-    "LIGHT", "DARK", "BLACK", "WHITE", "RED", "BLUE", "GREEN", "BROWN", "PINK", "GOLD"
+    "MOUSE", "LION", "HAPPY", "SWEET", "PLUM", "MANGO", "BERRY", "MELON", 
+    "OLIVE", "HORSE", "SNAKE", "RABBIT", "GUESS", "MATCH", "SCORE", "LEVEL", 
+    "SPEED", "TRAIL", "BOUND", "ROUND", "POUND", "FOUND", "GAUNT", "PLUMP", 
+    "BLUNT", "SHARP", "GREAT", "GRAND", "SKIRT", "SHIRT", "TOWEL", "PLATE", 
+    "SPOON", "FORK", "KNIFE", "SHEET", "BLANK", "OCEAN", "COAST", "SHORE", 
+    "POND", "LAKE", "STREAM", "VALLEY", "MOUNT", "PLAIN", "FIELD", "TREE", 
+    "GRASS", "ROOTS", "STEAK", "ROAST", "BAKE", "FRY", "BOIL", "COOK", "CHEF", 
+    "SERVE", "TASTE", "SMELL", "TOUCH", "SIGHT", "VOICE", "SPEAK", "TALK", 
+    "SHOUT", "WHISP", "WRITE", "READ", "TEXT", "PAPER", "PENCIL", "PAINT", 
+    "COLOR", "SHADE", "DARK", "BLACK", "WHITE", "RED", "BLUE", "BROWN", "PINK", "GOLD"
   ];
 
   const VALID_DICTIONARY_6 = [
@@ -64,9 +57,9 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   let currentLength = 5;
-  let targetWord = "";
   let currentRow = 0;
   let currentTile = 0;
+  let targetWord = "";
   let isGameOver = false;
   let isRevealing = false;
   let guesses = [];
@@ -77,15 +70,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const keyboard = document.getElementById("keyboard");
   const toast = document.getElementById("toast");
   const modal = document.getElementById("modal");
-  const helpBtn = document.getElementById("help-btn");
-  const closeBtn = document.getElementById("close-modal");
-  const restartBtn = document.getElementById("restart-btn");
-  const backBtn = document.getElementById("back-btn");
 
   // Mode Selection Listeners
   document.querySelectorAll(".mode-btn").forEach(button => {
     button.addEventListener("click", () => {
-      const length = parseInt(button.getAttribute("data-length"), 10);
+      const length = parseInt(button.dataset.length, 10);
+      button.blur(); // Remove focus outline
       startGame(length);
     });
   });
@@ -96,32 +86,26 @@ document.addEventListener("DOMContentLoaded", () => {
     gameScreen.classList.remove("hidden");
     document.getElementById("modal-subtitle").textContent = `Guess the ${length}-letter Wordle in 6 tries.`;
     
-    const maxW = length === 10 ? "max-w-[440px]" : "max-w-[350px]";
-    grid.className = `grid gap-1.5 w-full ${maxW}`;
-
+    grid.className = `grid gap-1.5 w-full ${length === 10 ? "max-w-[440px]" : "max-w-[350px]"}`;
     initGame();
   }
 
-  function showStartScreen() {
-    gameScreen.classList.add("hidden");
-    startScreen.classList.remove("hidden");
-  }
-
   function initGame() {
-    const wordPool = TARGET_WORDS[currentLength];
-    targetWord = wordPool[Math.floor(Math.random() * wordPool.length)];
-
-    currentRow = 0;
-    currentTile = 0;
     isGameOver = false;
     isRevealing = false;
-    guesses = Array(6).fill("").map(() => Array(currentLength).fill(""));
+    currentRow = 0;
+    currentTile = 0;
+
+    const wordPool = TARGET_WORDS[currentLength];
+    targetWord = wordPool[Math.floor(Math.random() * wordPool.length)];
+    guesses = Array.from({ length: 6 }, () => Array(currentLength).fill(""));
 
     grid.innerHTML = "";
     for (let i = 0; i < 6; i++) {
       const row = document.createElement("div");
       row.className = "row flex gap-1.5 justify-center w-full";
       row.id = `row-${i}`;
+      
       for (let j = 0; j < currentLength; j++) {
         const tile = document.createElement("div");
         tile.className = "tile";
@@ -130,7 +114,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       grid.appendChild(row);
     }
-
     renderKeyboard();
   }
 
@@ -148,107 +131,80 @@ document.addEventListener("DOMContentLoaded", () => {
 
       rowKeys.forEach(key => {
         const btn = document.createElement("button");
-        btn.className = "key";
-        if (key === "ENTER" || key === "DELETE") {
-          btn.classList.add("wide");
-        }
+        btn.className = `key ${key === "ENTER" || key === "DELETE" ? "wide" : ""}`;
         btn.textContent = key === "DELETE" ? "DEL" : key;
         btn.dataset.key = key;
-
-        btn.addEventListener("click", () => handleKeyPress(key));
+        btn.addEventListener("click", () => {
+          btn.blur(); // Prevent virtual key from keeping focus
+          handleKeyPress(key);
+        });
         row.appendChild(btn);
       });
-
       keyboard.appendChild(row);
     });
   }
 
   function handleKeyPress(key) {
     if (isGameOver || isRevealing) return;
-
-    if (key === "ENTER") {
-      submitGuess();
-    } else if (key === "DELETE" || key === "BACKSPACE") {
-      deleteLetter();
-    } else if (/^[A-Z]$/.test(key)) {
-      addLetter(key);
-    }
+    if (key === "ENTER") submitGuess();
+    else if (key === "DELETE" || key === "BACKSPACE") deleteLetter();
+    else if (/^[A-Z]$/.test(key)) addLetter(key);
   }
 
   document.addEventListener("keydown", (e) => {
     if (gameScreen.classList.contains("hidden")) return;
     const key = e.key.toUpperCase();
-    if (key === "ENTER") {
-      handleKeyPress("ENTER");
-    } else if (key === "BACKSPACE") {
-      handleKeyPress("DELETE");
-    } else if (/^[A-Z]$/.test(key)) {
+    if (key === "ENTER" || key === "BACKSPACE" || /^[A-Z]$/.test(key)) {
       handleKeyPress(key);
     }
   });
 
   function addLetter(letter) {
-    if (currentRow >= 6 || isGameOver || isRevealing) return;
+    if (currentRow >= 6 || currentTile >= currentLength || isGameOver || isRevealing) return;
 
-    const emptyIndex = guesses[currentRow].findIndex(c => c === "");
-    if (emptyIndex !== -1 && emptyIndex < currentLength) {
-      guesses[currentRow][emptyIndex] = letter;
-      currentTile = emptyIndex + 1;
-
-      const tile = document.getElementById(`tile-${currentRow}-${emptyIndex}`);
-      if (tile) {
-        tile.textContent = letter;
-        tile.dataset.state = "filled";
-      }
+    guesses[currentRow][currentTile] = letter;
+    const tile = document.getElementById(`tile-${currentRow}-${currentTile}`);
+    if (tile) {
+      tile.textContent = letter;
+      tile.dataset.state = "filled";
     }
+    currentTile++;
   }
 
   function deleteLetter() {
-    if (currentRow >= 6 || isGameOver || isRevealing) return;
+    if (currentRow >= 6 || currentTile <= 0 || isGameOver || isRevealing) return;
 
-    let filledIndex = -1;
-    for (let j = currentLength - 1; j >= 0; j--) {
-      if (guesses[currentRow][j] !== "") {
-        filledIndex = j;
-        break;
-      }
-    }
-
-    if (filledIndex !== -1) {
-      guesses[currentRow][filledIndex] = "";
-      currentTile = filledIndex;
-
-      const tile = document.getElementById(`tile-${currentRow}-${filledIndex}`);
-      if (tile) {
-        tile.textContent = "";
-        delete tile.dataset.state;
-      }
+    currentTile--;
+    guesses[currentRow][currentTile] = "";
+    const tile = document.getElementById(`tile-${currentRow}-${currentTile}`);
+    if (tile) {
+      tile.textContent = "";
+      delete tile.dataset.state;
     }
   }
 
   function submitGuess() {
     if (currentTile < currentLength) {
-      showToast("Not enough letters");
-      shakeRow(currentRow);
+      triggerError("Not enough letters");
       return;
     }
 
     const guess = guesses[currentRow].join("");
-
-    if (/(.)\1{2,}/.test(guess)) {
-      showToast("Not in word list");
-      shakeRow(currentRow);
-      return;
-    }
-
-    const currentSet = dictionarySet[currentLength];
-    if (!currentSet.has(guess)) {
-      showToast("Not in word list");
-      shakeRow(currentRow);
+    if (/(.)\1{2,}/.test(guess) || !dictionarySet[currentLength].has(guess)) {
+      triggerError("Not in word list");
       return;
     }
 
     revealGuess(guess);
+  }
+
+  function triggerError(msg) {
+    showToast(msg);
+    const row = document.getElementById(`row-${currentRow}`);
+    if (row) {
+      row.classList.add("shake");
+      setTimeout(() => row.classList.remove("shake"), 600);
+    }
   }
 
   function revealGuess(guess) {
@@ -257,49 +213,44 @@ document.addEventListener("DOMContentLoaded", () => {
     const guessArr = guess.split("");
     const statuses = Array(currentLength).fill("absent");
 
-    for (let i = 0; i < currentLength; i++) {
-      if (guessArr[i] === targetArr[i]) {
+    guessArr.forEach((char, i) => {
+      if (char === targetArr[i]) {
         statuses[i] = "correct";
         targetArr[i] = null;
       }
-    }
+    });
 
-    for (let i = 0; i < currentLength; i++) {
+    guessArr.forEach((char, i) => {
       if (statuses[i] !== "correct") {
-        const targetIndex = targetArr.indexOf(guessArr[i]);
+        const targetIndex = targetArr.indexOf(char);
         if (targetIndex !== -1) {
           statuses[i] = "present";
           targetArr[targetIndex] = null;
         }
       }
-    }
+    });
 
-    for (let i = 0; i < currentLength; i++) {
+    guessArr.forEach((char, i) => {
       const tile = document.getElementById(`tile-${currentRow}-${i}`);
-      const keyBtn = document.querySelector(`.key[data-key="${guessArr[i]}"]`);
+      const keyBtn = document.querySelector(`.key[data-key="${char}"]`);
 
       setTimeout(() => {
         tile.classList.add("flip");
         tile.dataset.state = statuses[i];
 
         if (keyBtn) {
-          const currentKeyState = keyBtn.dataset.state;
-          if (statuses[i] === "correct") {
-            keyBtn.dataset.state = "correct";
-          } else if (statuses[i] === "present" && currentKeyState !== "correct") {
-            keyBtn.dataset.state = "present";
-          } else if (statuses[i] === "absent" && !currentKeyState) {
-            keyBtn.dataset.state = "absent";
-          }
+          const state = keyBtn.dataset.state;
+          if (statuses[i] === "correct") keyBtn.dataset.state = "correct";
+          else if (statuses[i] === "present" && state !== "correct") keyBtn.dataset.state = "present";
+          else if (statuses[i] === "absent" && !state) keyBtn.dataset.state = "absent";
         }
       }, i * 200);
-    }
+    });
 
     setTimeout(() => {
       isRevealing = false;
-
       if (guess === targetWord) {
-        showToast(getWinMessage(currentRow));
+        showToast(["Genius!", "Magnificent!", "Impressive!", "Splendid!", "Great!", "Phew!"][currentRow] || "Well done!");
         isGameOver = true;
       } else if (currentRow === 5) {
         showToast(targetWord);
@@ -311,38 +262,30 @@ document.addEventListener("DOMContentLoaded", () => {
     }, currentLength * 200 + 100);
   }
 
-  function shakeRow(rowIdx) {
-    const row = document.getElementById(`row-${rowIdx}`);
-    if (!row) return;
-    row.classList.add("shake");
-    setTimeout(() => {
-      row.classList.remove("shake");
-    }, 600);
-  }
-
   function showToast(message) {
     toast.textContent = message;
     toast.classList.add("show");
-    setTimeout(() => {
-      toast.classList.remove("show");
-    }, 2000);
+    setTimeout(() => toast.classList.remove("show"), 2000);
   }
 
-  function getWinMessage(row) {
-    const msgs = ["Genius!", "Magnificent!", "Impressive!", "Splendid!", "Great!", "Phew!"];
-    return msgs[row] || "Well done!";
-  }
-
-  helpBtn.addEventListener("click", () => modal.classList.add("open"));
-  closeBtn.addEventListener("click", () => modal.classList.remove("open"));
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) modal.classList.remove("open");
+  // Modal & Control Handlers
+  document.getElementById("help-btn").addEventListener("click", (e) => {
+    e.currentTarget.blur();
+    modal.classList.add("open");
   });
+  document.getElementById("close-modal").addEventListener("click", () => modal.classList.remove("open"));
+  modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
 
-  restartBtn.addEventListener("click", () => {
+  // Restart Button - Removes focus (white box) immediately on click so Enter goes to the game
+  document.getElementById("restart-btn").addEventListener("click", (e) => {
+    e.currentTarget.blur(); 
     initGame();
     showToast("New Word Generated!");
   });
-
-  backBtn.addEventListener("click", showStartScreen);
+  
+  document.getElementById("back-btn").addEventListener("click", (e) => {
+    e.currentTarget.blur();
+    gameScreen.classList.add("hidden");
+    startScreen.classList.remove("hidden");
+  });
 });
