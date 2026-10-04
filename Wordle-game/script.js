@@ -12,12 +12,17 @@ document.addEventListener("DOMContentLoaded", () => {
       "SOUPS", "PIZZA", "HOTEL", "MOTEL", "PILOT", "BUSES", "CARDS", "GAMES",
       "BOOKS", "NOVEL", "STORY", "FILMS", "VIDEO", "PHOTO", "PIANO", "DRUMS",
       "LAUGH", "CLEAN", "DIRTY", "FRESH", "STALE", "QUICK", "HEAVY", "EMPTY",
-      "TIGHT", "LOOSE", "THICK", "SQUARE", "SHAPE", "PIECE", "PARTS", "ITEMS",
-      "GOODS", "STUFF", "TODAY" , "TOWER" , "NIGHT", "WEEKS", "MONTH", "YEARS", "HOURS",
-      "TICKS", "ALARM", "VALID ", "DROWN", "FLOOD", "RIVER", "STREAM", "BROOK", "LAKES", "OCEAN", "COAST", "SHORE",
-      "MOUNT", "PLAIN", "FIELD", "GRASS", "ROOTS", "STEAK", "ROAST", "SERVE",
-      "TASTE", "SMELL", "TOUCH", "SIGHT", "VOICE", "SPEAK", "SHOUT", "WHISP",
-      "WRITE", "PAPER", "PAINT", "COLOR", "SHADE", "BLACK", "WHITE", "BROWN" , "CLONE", "MOUSE", "HAPPY", "SWEET", "MANGO", "BERRY", "MELON", "OLIVE", "HORSE", "SNAKE", "GUESS", "MATCH", "SCORE", "LEVEL", "SPEED", "TRAIL", "BOUND", "ROUND", "POUND", "FOUND", "GAUNT", "PLUMP", "BLUNT", "SHARP", "GREAT", "GRAND", "SKIRT", "SHIRT", "TOWEL", "PLATE", "SPOON", "KNIFE", "SHEET", "BLANK"
+      "TIGHT", "LOOSE", "THICK", "SHAPE", "PIECE", "PARTS", "ITEMS",
+      "GOODS", "STUFF", "TODAY", "TOWER", "NIGHT", "WEEKS", "MONTH", "YEARS",
+      "HOURS", "TICKS", "ALARM", "VALID", "DROWN", "FLOOD", "STREAM", "BROOK", 
+      "LAKES", "OCEAN", "COAST", "SHORE", "MOUNT", "PLAIN", "FIELD", "GRASS", 
+      "ROOTS", "STEAK", "ROAST", "SERVE", "TASTE", "SMELL", "TOUCH", "SIGHT", 
+      "VOICE", "SPEAK", "SHOUT", "WRITE", "PAPER", "PAINT", "COLOR", "SHADE", 
+      "BLACK", "WHITE", "BROWN", "CLONE", "MOUSE", "HAPPY", "SWEET", "MANGO", 
+      "BERRY", "MELON", "OLIVE", "HORSE", "SNAKE", "GUESS", "MATCH", "SCORE", 
+      "LEVEL", "SPEED", "TRAIL", "BOUND", "ROUND", "POUND", "FOUND", "GAUNT", 
+      "PLUMP", "BLUNT", "SHARP", "GREAT", "GRAND", "SKIRT", "SHIRT", "TOWEL", 
+      "PLATE", "SPOON", "KNIFE", "SHEET", "BLANK", "FIGHT", "RIGHT", "MIGHT", "HIGHT"
     ],
     6: [
       "ACTION", "BEAUTY", "CASTLE", "DOCTOR", "ENERGY", "FAMILY", "GARDEN",
@@ -31,7 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
       "POCKET", "WALLET", "TICKET", "OFFICE", "LAPTOP", "TABLET", "SCREEN", "BUTTON",
       "SWITCH", "SOCKET", "CHARGE", "REMOTE", "SPEAKER", "VOLUME", "PLAYER",
       "CINEMA", "POSTER", "LETTER", "PACKET", "PARCEL", "SIMPLE", "BETTER",
-      "LITTLE", "RATHER", "ALMOST", "ALWAYS", "BEFORE", "DURING", "AROUND", "WITHIN"
+      "LITTLE", "RATHER", "ALMOST", "ALWAYS", "BEFORE", "DURING", "AROUND", "WITHIN", "BRIGHT","GLOWING" 
     ],
     10: [
       "BACKGROUND", "BASKETBALL", "DICTIONARY", "EVERYTHING", "FRIENDSHIP",
@@ -55,7 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
     "SPOON", "KNIFE", "SHEET", "BLANK", "OCEAN", "COAST", "SHORE", 
     "MOUNT", "PLAIN", "FIELD", "GRASS", "ROOTS", "STEAK", "ROAST", 
     "SERVE", "TASTE", "SMELL", "TOUCH", "SIGHT", "VOICE", "SPEAK", 
-    "SHOUT", "WHISP", "WRITE", "PAPER", "PAINT", "COLOR", "SHADE", 
+    "SHOUT", "WRITE", "PAPER", "PAINT", "COLOR", "SHADE", 
     "BLACK", "WHITE", "BROWN", "SOUND", "WEARY", "PILLS", "VAGUE", "APPLE", 
     "BEACH", "BRAIN", "BREAD", "BRUSH", "CHAIR", "CHEST", "CLOCK", "CLOUD", 
     "DANCE", "DREAM", "DRIVE", "EARTH", "FLAME", "FRUIT", "GLASS", "GREEN", 
@@ -64,7 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
     "WORLD", "YOUTH", "ZEBRA", "SMART", "CRANE", "SLATE", "AUDIO", "ADIEU", 
     "RAISE", "ARISE", "TIGER", "CANDY", "STORM", "SHINE", "SHARK", "WHALE", 
     "POWER", "GRAPE", "LEMON", "PEACH", "CLEAN", "DIRTY", "FRESH", "STALE", 
-    "QUICK", "HEAVY", "EMPTY", "TIGHT", "LOOSE", "THICK", "SQUARE", "SHAPE", 
+    "QUICK", "HEAVY", "EMPTY", "TIGHT", "LOOSE", "THICK", "SHAPE", 
     "PIECE", "PARTS", "ITEMS", "GOODS", "STUFF", "TODAY", "NIGHT", "WEEKS", 
     "MONTH", "YEARS", "HOURS", "TICKS", "ALARM"
   ];
@@ -235,7 +240,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const guess = guesses[currentRow].join("");
+    const guess = guesses[currentRow].join("").toUpperCase();
     if (/(.)\1{2,}/.test(guess) || !dictionarySet[currentLength].has(guess)) {
       triggerError("Not in word list");
       return;
