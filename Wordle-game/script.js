@@ -1,140 +1,185 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const TARGET_WORDS = {
+  const WORDS_DATABASE = {
     5: [
-      "SOUND", "WEARY", "PILLS", "VAGUE", "APPLE", "BEACH", "BRAIN", "BREAD", "BRUSH",
-      "CHAIR", "CHEST", "CLOCK", "CLOUD", "DANCE", "DREAM", "DRIVE", "EARTH",
-      "FLAME", "FRUIT", "GLASS", "GREEN", "HEART", "HOUSE", "JUICE", "LIGHT",
-      "MONEY", "MUSIC", "PARTY", "PLANT", "RADIO", "RIVER", "SMILE", "SPACE",
-      "STONE", "TABLE", "TRAIN", "WATER", "WORLD", "YOUTH", "ZEBRA", "SMART",
-      "CRANE", "SLATE", "AUDIO", "ADIEU", "RAISE", "ARISE", "TIGER", "CANDY",
-      "STORM", "SHINE", "SHARK", "WHALE", "POWER", "GRAPE", "LEMON", "PEACH",
-      "MOUSE", "LION", "HAPPY", "SWEET", "PLUM", "MANGO", "BERRY", "MELON", 
-      "OLIVE", "HORSE", "SNAKE", "RABBIT", "GUESS", "MATCH", "SCORE", "LEVEL", 
-      "SPEED", "TRAIL", "BOUND", "ROUND", "POUND", "FOUND", "GAUNT", "PLUMP",
-      "BLUNT", "SHARP", "GREAT", "GRAND", "SKIRT", "SHIRT", "TOWEL", "PLATE", 
-      "SPOON", "FORK", "KNIFE", "SHEET", "BLANK", "OCEAN", "COAST", "SHORE", 
-      "POND", "LAKE", "STREAM", "VALLEY", "MOUNT", "PLAIN", "FIELD", "TREE", 
-      "GRASS", "ROOTS", "STEAK", "ROAST", "BAKE", "FRY", "BOIL", "COOK", "CHEF", 
-      "SERVE", "TASTE", "SMELL", "TOUCH", "SIGHT", "VOICE", "SPEAK", "TALK", 
-      "SHOUT", "WHISP", "WRITE", "READ", "TEXT", "PAPER", "PENCIL", "PAINT", 
-      "COLOR", "SHADE", "DARK", "BLACK", "WHITE", "RED", "BLUE", "BROWN", "PINK", "GOLD",
-      "CHAMP", "PRIDE", "TRACK", "SHIELD", "BLADE", "GHOST", "MAGIC", "GIANT",
-      "TOWER", "SCALE", "CHASE", "BRICK", "FENCE", "PLAZA", "CABIN", "MOTOR"
+      { word: "SOUND", hint: "Vibrations traveling through air, or showing solid judgment/health." },
+      { word: "PILLS", hint: "Small solid masses of medicine taken by mouth." },
+      { word: "APPLE", hint: "A round edible fruit with red, green, or yellow skin." },
+      { word: "BEACH", hint: "A pebbly or sandy shore by the ocean or lake." },
+      { word: "BRAIN", hint: "An organ of soft nervous tissue inside the skull, or intellect." },
+      { word: "BREAD", hint: "Food made of flour, water, and yeast baked together." },
+      { word: "BRUSH", hint: "An implement with bristles, or light touching/grazing." },
+      { word: "CHAIR", hint: "A seat for one person, or the officer presiding over a meeting." },
+      { word: "CHEST", hint: "The front part of the body, or a large strong box for storage." },
+      { word: "CLOCK", hint: "A mechanical or electrical device for measuring time." },
+      { word: "CLOUD", hint: "A visible mass of condensed water vapor floating in the atmosphere." },
+      { word: "DANCE", hint: "Move rhythmically to music, or a formal social gathering." },
+      { word: "DREAM", hint: "Series of thoughts during sleep, or a cherished ambition." },
+      { word: "DRIVE", hint: "Operate a motor vehicle, or an innate urge/motivation." },
+      { word: "EARTH", hint: "The planet on which we live, or soil/ground." },
+      { word: "FLAME", hint: "Hot glowing body of ignited gas, or intense passion." },
+      { word: "FRUIT", hint: "The sweet edible seed-bearing part of a plant." },
+      { word: "GLASS", hint: "A transparent solid material, or a container used for drinking." },
+      { word: "GREEN", hint: "The color of growing foliage, or youthful/inexperienced." },
+      { word: "HEART", hint: "An organ that pumps blood, or the central core of something." },
+      { word: "HOUSE", hint: "A building for human habitation, or a legislative assembly." },
+      { word: "JUICE", hint: "The liquid expressed from fruit or vegetables." },
+      { word: "LIGHT", hint: "Illumination from the sun or a lamp, or lacking heavy weight." },
+      { word: "MONEY", hint: "A medium of exchange in the form of coins and banknotes." },
+      { word: "MUSIC", hint: "Vocal or instrumental sounds combined in a harmonious way." },
+      { word: "PARTY", hint: "A social gathering, or a political organization." },
+      { word: "PLANT", hint: "A living organism growing in earth, or a factory/industrial site." },
+      { word: "RADIO", hint: "Transmission and reception of electromagnetic waves for sound." },
+      { word: "RIVER", hint: "A large natural stream of water flowing in a channel." },
+      { word: "SMILE", hint: "A pleased expression on the face with upturned mouth corners." },
+      { word: "SPACE", hint: "A continuous area or expanse, or the physical universe beyond Earth." },
+      { word: "STONE", hint: "Hard solid non-metallic mineral matter, or a unit of weight." },
+      { word: "TABLE", hint: "A piece of furniture with a flat top, or a grid of data." },
+      { word: "TRAIN", hint: "A series of connected railway cars, or to teach/exercise." },
+      { word: "WATER", hint: "A transparent, odorless liquid forming seas, lakes, and rain." },
+      { word: "WORLD", hint: "The Earth with all its countries, inhabitants, and natural features." },
+      { word: "YOUTH", hint: "The period between childhood and adult age." },
+      { word: "SMART", hint: "Having or showing quick intelligence, or a sharp stinging pain." },
+      { word: "AUDIO", hint: "Sound, especially when recorded, transmitted, or reproduced." },
+      { word: "TIGER", hint: "A large striped carnivorous feline mammal of Asia." },
+      { word: "CANDY", hint: "A sweet food made with sugar or chocolate." },
+      { word: "SHARK", hint: "A large marine fish with sharp teeth, or a predatory person." },
+      { word: "POWER", hint: "The ability to do something, electrical energy, or authority." },
+      { word: "LEMON", hint: "A yellow oval citrus fruit, or a defective product." },
+      { word: "MOUSE", hint: "A small rodent, or a hand-held computer input device." },
+      { word: "HAPPY", hint: "Feeling or showing pleasure, contentment, or joy." },
+      { word: "SWEET", hint: "Having the pleasant taste of sugar, or charming and endearing." },
+      { word: "MANGO", hint: "A fleshy yellowish-red tropical fruit with a hard stone." },
+      { word: "BERRY", hint: "A small juicy fleshy fruit without a stone." },
+      { word: "MELON", hint: "A large round fruit with sweet juicy flesh and many seeds." },
+      { word: "HORSE", hint: "A large solid-hoofed herbivorous domesticated mammal." },
+      { word: "SNAKE", hint: "A long limbless reptile that moves with a sliding motion." },
+      { word: "RABBIT", hint: "A burrowing gregarious plant-eating mammal with long ears." },
+      { word: "MATCH", hint: "A slender piece of wood tipped with flammable chemical, or a contest." },
+      { word: "SCORE", hint: "The number of points made in a game, or a set of twenty." },
+      { word: "LEVEL", hint: "A horizontal plane, or an even height/rank." },
+      { word: "SPEED", hint: "The rate at which someone or something moves." },
+      { word: "TRAIL", hint: "A mark or path left by something, or to follow behind." },
+      { word: "BOUND", hint: "Tied up, heading in a specific direction, or a leaping movement." },
+      { word: "ROUND", hint: "Shaped like a circle/sphere, or a stage in a competition." },
+      { word: "POUND", hint: "A unit of weight, currency in the UK, or to strike heavily." },
+      { word: "FOUND", hint: "Discovered by chance, or to establish/orient." },
+      { word: "SHARP", hint: "Having a thin edge or fine point, or distinct and quick-witted." },
+      { word: "GREAT", hint: "Of an extent or amount considerably above normal, or eminent." },
+      { word: "GRAND", hint: "Magnificent and imposing, or a thousand dollars." },
+      { word: "SHIRT", hint: "A garment for the upper body with buttons and sleeves." },
+      { word: "TOWEL", hint: "An absorbent cloth used for drying hands or body." },
+      { word: "PLATE", hint: "A flat dish for food, or a thin sheet of metal/glass." },
+      { word: "KNIFE", hint: "A cutting instrument with a sharp blade attached to a handle." },
+      { word: "BLANK", hint: "Without writing or print, or lacking expression/memory." },
+      { word: "OCEAN", hint: "A very large expanse of sea surrounding land masses." },
+      { word: "PLAIN", hint: "Not decorated or elaborate, or a large area of flat land." },
+      { word: "FIELD", hint: "An area of open land, or a sphere of academic study." },
+      { word: "GRASS", hint: "Short green vegetation with narrow leaves eaten by cattle." },
+      { word: "ROOTS", hint: "The underground part of a plant, or deep family origins." },
+      { word: "STEAK", hint: "A high-quality cut of meat or thick slice of fish." },
+      { word: "ROAST", hint: "Cook in an oven, or criticize humorously." },
+      { word: "TASTE", hint: "The sensation of flavor perceived in the mouth." },
+      { word: "SMELL", hint: "Perceive or detect odor through the nose." },
+      { word: "TOUCH", hint: "Come into contact with physically, or a small trace." },
+      { word: "VOICE", hint: "The sound produced in human larynxes for speech." },
+      { word: "SPEAK", hint: "Say something in order to convey information or feelings." },
+      { word: "SHOUT", hint: "Utter a loud call or cry expressing excitement/anger." },
+      { word: "WRITE", hint: "Mark letters or words on a surface with a pen/pencil." },
+      { word: "PAPER", hint: "Material manufactured in thin sheets from wood pulp." },
+      { word: "PAINT", hint: "A colored substance applied to a surface with a brush." },
+      { word: "COLOR", hint: "The property possessed by an object of producing visual sensations." },
+      { word: "SHADE", hint: "Comparative darkness caused by shelter from sunlight." },
+      { word: "BLACK", hint: "The darkest color, resulting from the absence or complete absorption of light." },
+      { word: "WHITE", hint: "The lightest color, reflecting all visible rays of light." },
+      { word: "BROWN", hint: "A composite color produced by mixing red, yellow, and black." },
+      { word: "CHAMP", hint: "Short for champion, or chew noisily." },
+      { word: "PRIDE", hint: "Deep pleasure derived from achievements, or a group of lions." },
+      { word: "TRACK", hint: "A rough path or trail, or to follow movements." },
+      { word: "BLADE", hint: "The flat cutting edge of a knife/sword, or a leaf of grass." },
+      { word: "GHOST", hint: "An apparition of a dead person, or to cut off communication." },
+      { word: "MAGIC", hint: "The power of influencing events using supernatural forces." },
+      { word: "GIANT", hint: "A mythical being of human form but superhuman size." },
+      { word: "TOWER", hint: "A tall narrow building, or to rise high above." },
+      { word: "SCALE", hint: "A weighing instrument, skin plates on fish, or relative size." },
+      { word: "CHASE", hint: "Pursue in order to catch or catch up with." },
+      { word: "BRICK", hint: "A small rectangular block of fired clay used in building." },
+      { word: "FENCE", hint: "A barrier enclosing an area, or to practice swordplay." },
+      { word: "PLAZA", hint: "A public square or open space in a city." },
+      { word: "CABIN", hint: "A small shelter or house built of wood, or airplane compartment." },
+      { word: "MOTOR", hint: "A machine producing motion or power." },
+      { word: "CLONE", hint: "An exact duplicate or biological copy." },
+      { word: "HELLO", hint: "A greeting or expression of goodwill." },
+      { word: "JOKER", hint: "A person who jokes, or a playing card." },
+      { word: "NOICE", hint: "Slang expressing approval, excitement, or enthusiasm." },
+      { word: "ANGEL", hint: "A spiritual being believed to act as an attendant or messenger of God." },
+      { word: "BEAST", hint: "A large or dangerous four-footed wild animal." },
+      { word: "BLAST", hint: "A destructive wave of highly compressed air, or an explosion." },
+      { word: "BRAVE", hint: "Ready to face and endure danger or pain; showing courage." },
+      { word: "CROWN", hint: "A traditional ornamental headdress worn by a monarch." },
+      { word: "HONEY", hint: "A sweet, sticky yellowish-brown fluid made by bees." },
+      { word: "NIGHT", hint: "The period of darkness in each 24 hours from sunset to sunrise." },
+      { word: "PILOT", hint: "A person who operates the flying controls of an aircraft." },
+      { word: "QUEEN", hint: "The female ruler of an independent state or monarch." },
+      { word: "ROBOT", hint: "A machine capable of carrying out a complex series of actions automatically." },
+      { word: "STORM", hint: "A violent disturbance of the atmosphere with strong winds and rain." },
+      { word: "ALARM", hint: "A signal, sound, or device warning of danger." },
+      { word: "ARROW", hint: "A weapon shot from a bow with a pointed tip." },
+      { word: "BLOOM", hint: "A flower or the state of flowering." },
+      { word: "CHIEF", hint: "A leader or ruler of a group or organization." },
+      { word: "FROST", hint: "A deposit of small white ice crystals formed on ground." },
+      { word: "ROYAL", hint: "Having the status of a king or queen or member of family." }
     ],
     6: [
-      "ACTION", "BEAUTY", "CASTLE", "DOCTOR", "ENERGY", "FAMILY", "GARDEN",
-      "HEALTH", "ISLAND", "JUNGLE", "KNIGHT", "LEMONS", "MARKET", "NATURE",
-      "ORANGE", "PLANET", "RECORD", "SILVER", "SPRING", "SUMMER", "TRAVEL",
-      "WINTER", "YELLOW", "ZOMBIE", "BOTTLE", "CAMERA", "DOLLAR", "FLOWER",
-      "ANIMAL", "BANANA", "BRIDGE", "CANDLE", "DRAGON", "ENGINE", "FOREST", "PURPLE",
-      "STREAM", "PLANET", "BURGER", "GALAXY", "GARDEN", "STREAM", "WINDOW", "MIRROR",
-      "ARTIST", "BURDEN", "CENTER", "CIRCLE", "COUSIN", "CUSTOM", "DAMAGE", "DANGER",
-      "DEBATE", "DESIGN", "DESIRE", "DETAIL", "DEVICE", "DIRTY", "DIVIDE", "DRIVER",
-      "EASYLY", "EFFECT", "EFFORT", "EITHER", "ELDEST", "ELEVEN", "EMBODY", "ENABLE",
-      "ENDING", "ENERGY", "ENGAGE", "ENGINE", "ENJOY", "ENQUIRY", "ENSURE", "ENTIRE",
-      "ESCAPE", "ESTATE", "ETHICS", "EXCEED", "EXCEPT", "EXCUSE", "EXPERT", "EXPORT",
-      "EXTEND", "FABRIC", "FACTOR", "FAILED", "FAIRLY", "FALLEN", "FATHER", "FAUCET",
-      "FIGURE", "FINISH", "FISCAL", "FLIGHT", "FLYING", "FOLDER", "FORGET", "FORMAL",
-      "FORMAT", "FOSTER", "FRENCH", "FRIEND", "FUTURE", "GARAGE", "GATHER", "GENDER",
-      "GLANCE", "GLOBAL", "GOLDEN", "GROUND", "GROWTH", "GUITAR", "HAMMER", "HANDLE",
-      "HARBOR", "HAVING", "HEATER", "HEIGHT", "HIDDEN", "HOLDER", "HONEST", "HUNGRY",
-      "HURRIC", "IMPORT", "INCOME", "INJURY", "INSECT", "INSIDE", "INVEST", "INVITE",
-      "IRONIC", "JACKET", "JESUIT", "JOSEPH", "JUNIOR", "KEEPER", "KITTEN", "LADDER",
-      "LAPTOP", "LAWYER", "LEADER", "LENGTH", "LESSON", "LETTER", "LIQUID", "LISTEN",
-      "LITTLE", "LIVING", "LOCKED", "LOGGER", "LOSSES", "LYRICS", "MAGNET", "MANAGE",
-      "MARGIN", "MASTER", "MATRIX", "MATTER", "MEDIAL", "MELODY", "MEMBER", "MEMORY",
-      "MENTAL", "MESSEN", "METHOD", "MIDDLE", "MINDED", "MINUTE", "MIRROR", "MOBILE",
-      "MODERN", "MODEST", "MODULE", "MOMENT", "MORALS", "MOTHER", "MOTION", "MOTIVE",
-      "MURDER", "MUSCLE", "MYSTIC", "NATION", "NATIVE", "NEARLY", "NEEDED", "NEEDLE",
-      "NEMESIS", "NETHER", "NEWBORN", "NIGHTS", "NORMAL", "NOTICE", "NUMBER", "OBJECT",
-      "OFFICE", "OFFSET", "ONLINE", "OPTION", "ORACLE", "ORIGIN", "OUTPUT", "OXFORD",
-      "PACKET", "PALACE", "PARADE", "PARENT", "PARISH", "PARKER", "PARTLY", "PASSEN",
-      "PASTOR", "PATENT", "PATROL", "PEANUT", "PEOPLE", "PEPPER", "PERIOD", "PERSON",
-      "PHRASE", "PICKUP", "PILLOW", "PILOT", "PIRATE", "PISTOL", "PLAINT", "PLANAR",
-      "PLANET", "PLASMA", "PLASTIC", "PLATES", "PLAYER", "PLEASE", "PLEDGE", "PLURAL",
-      "POCKET", "POEMIC", "POETRY", "POLICE", "POLICY", "POLISH", "POLITE", "PONTON",
-      "POORLY", "POPPLY", "PORTAL", "POSTER", "POTATO", "POULTRY", "POWDER", "PRAISE",
-      "PRAYER", "PREACH", "PREFER", "PREFIX", "PRETTY", "PRINCE", "PRISON", "PROFIT",
-      "PROMPT", "PROPER", "PROPOS", "PROSED", "PROSVE", "PROVED", "PROVEN", "PUBLIC",
-      "PUPILS", "PURGED", "PYRAMID", "PYTHON", "QUARRY", "QUARTZ", "QUEENS", "QUENCH",
-      "QUESTS", "QUOTED", "RABBIT", "RACING", "RACISM", "RADARS", "RAIDED", "RAISED",
-      "RALLYE", "RAMPS", "RANCHY", "RANDOM", "RANGES", "RATHER", "RATING", "RATIOS",
-      "RAVAGE", "RAZORS", "REALLY", "REASON", "REBORN", "RECIPE", "RECORD", "REDUCE",
-      "REFORM", "REFUSE", "REGARD", "REGIME", "REGION", "REGRET", "RELATE", "RELIEF",
-      "REMAIN", "REMEDI", "REMOTE", "REMOVE", "RENDER", "RENTED", "RENTAL", "REPAIR",
-      "REPEAT", "REPORT", "RESCUE", "RESIGN", "RESORT", "RESULT", "RESUME", "RETAIL",
-      "RETAIN", "RETINA", "RETURN", "REVEAL", "REVIEW", "REWARD", "RHYTHM", "RIBBON",
-      "RICHER", "RIDDLE", "RIFLES", "RIGHTS", "RISING", "RIVAL", "RIVER", "ROBUST",
-      "ROCKET", "ROMANS", "ROSTER", "ROTATE", "ROUTED", "ROYALT", "RUBBER", "RUGGED",
-      "RUINED", "RULING", "RUNNER", "RUSTIC", "SADDLE", "SAFARI", "SAFETY", "SAILED",
-      "SAILER", "SALARY", "SALMON", "SAMPLE", "SAVAGE", "SAVING", "SCALAR", "SCALED",
-      "SCARCE", "SCARER", "SCENIC", "SCHEME", "SCHOOL", "SCORED", "SCORES", "SCREEN",
-      "SCRIPT", "SEARCH", "SEASON", "SECOND", "SECRET", "SECTOR", "SECURE", "SEEING",
-      "SELECT", "SELLER", "SENATE", "SENIOR", "SENSES", "SENSOR", "SEQUEL", "SERIAL",
-      "SERIES", "SERVER", "SETTLE", "SEVENTH", "SEVERE", "SHADOW", "SHARES", "SHEET",
-      "SHELL", "SHIELD", "SHIFT", "SHINED", "SHINES", "SHOOT", "SHOP", "SHORT", "SHOT",
-      "SHOWER", "SHRINK", "SICKER", "SIGNAL", "SILENT", "SILVER", "SIMPLE", "SINGER",
-      "SINGLE", "SISTER", "SKETCH", "SLIGHT", "SLOPE", "SMOOTH", "SOCCER", "SOCIAL",
-      "SOCKET", "SODIUM", "SOLAR", "SOLVED", "SOURCE", "SPEECH", "SPHERE", "SPIDER",
-      "SPIRIT", "SPOKEN", "SPREAD", "SPRING", "SQUARE", "STABLE", "STATUS", "STREAM",
-      "STREET", "STRIKE", "STRING", "STRONG", "STUDIO", "SUBMIT", "SUDDEN", "SUFFER",
-      "SUMMER", "SUMMIT", "SUNDAY", "SUNSET", "SUPPLY", "SURELY", "SURVEY", "SWITCH",
-      "SYMBOL", "SYSTEM", "TABLET", "TACKLE", "TAILOR", "TALENT", "TARGET", "TASTED",
-      "TASTES", "TAUGHT", "TENANT", "TENDER", "TENNIS", "TENTHS", "TENURE", "THEORY",
-      "THESIS", "THIRTY", "THOUGH", "THROAT", "THRONE", "THROUGH", "TICKET", "TIGER",
-      "TIMBER", "TIMING", "TISSUE", "TITLED", "TITLES", "TOASTS", "TOGGLE", "TOMATO",
-      "TONGUE", "TOPICS", "TOPPER", "TORQUE", "TOSSES", "TOTALS", "TOUCH", "TOURST",
-      "TOWELS", "TOWERS", "TRADER", "TRADED", "TRAGIC", "TRAILS", "TRAINS", "TRAITS",
-      "TRANS", "TRASH", "TRAVEL", "TREATY", "TRENDS", "TRIAL", "TRIBAL", "TRICKS",
-      "TRIPOD", "TROPHY", "TRUCKS", "TRUSTS", "TRUTHS", "TRYING", "TUESDAY", "TURTLE",
-      "TWELVE", "TWENTY", "TYPING", "UNABLE", "UNCLE", "UNIQUE", "UNITED", "UNLESS",
-      "UNLIKE", "UPDATE", "UPWARD", "URGENT", "USEFUL", "UTMOST", "UTTERS", "VACANT",
-      "VALLEY", "VALVED", "VALVES", "VAPOUR", "VECTOR", "VENDOR", "VERBAL", "VERIFY",
-      "VERSED", "VESSEL", "VIABLE", "VICTIM", "VIDEOS", "VIOLIN", "VIRGIN", "VIRTUE",
-      "VISION", "VISITA", "VISUAL", "VOCALS", "VOICES", "VOLCAN", "VOLUME", "VOTING",
-      "WADERS", "WAGONS", "WAITED", "WAITER", "WALKER", "WALNUT", "WANDER", "WANTED",
-      "WARMER", "WARNED", "WASHER", "WASTED", "WATCHE", "WAVING", "WEALTH", "WEAPON",
-      "WEARER", "WEEKLY", "WEIGHT", "WELDED", "WFARES", "WHEELS", "WHENCE", "WHISKY",
-      "WHITE", "WHOLLY", "WIDELY", "WIDGET", "WIGHT", "WILDLY", "WILLOW", "WINNER",
-      "WINTER", "WIRING", "WISDOM", "WIZARD", "WONDER", "WOODEN", "WORKER", "WOULDS",
-      "WOUNDS", "WRIGHT", "WRITER", "WRITEN", "YELLOW", "YONDER", "ZENITH", "ZEPHYR"
+      { word: "ACTION", hint: "The process of doing something to achieve an aim." },
+      { word: "BEAUTY", hint: "A combination of qualities that pleases the aesthetic senses." },
+      { word: "CASTLE", hint: "A large fortified building or a rook piece in chess." },
+      { word: "DOCTOR", hint: "A qualified practitioner of medicine, or to alter/falsify." },
+      { word: "ENERGY", hint: "The strength and vitality required for sustained physical activity." },
+      { word: "FAMILY", hint: "A group consisting of parents and children living together." },
+      { word: "GARDEN", hint: "A piece of ground used for growing flowers, fruit, or vegetables." },
+      { word: "HEALTH", hint: "The state of being free from illness or injury." },
+      { word: "ISLAND", hint: "A piece of land surrounded by water." },
+      { word: "JUNGLE", hint: "An area of land overgrown with dense forest and tangled vegetation." },
+      { word: "KNIGHT", hint: "A horseman serving a lord, or a L-shaped moving chess piece." },
+      { word: "LEMONS", hint: "Yellow oval citrus fruits with acidic juice." },
+      { word: "MARKET", hint: "A regular gathering of people for the purchase and sale of provisions." },
+      { word: "NATURE", hint: "The physical world collectively including plants, animals, and landscapes." },
+      { word: "ORANGE", hint: "A round juicy citrus fruit, or a color between red and yellow." },
+      { word: "PLANET", hint: "A celestial body moving in an elliptical orbit around a star." },
+      { word: "RECORD", hint: "A thin plastic disc with sound grooves, or an official document." },
+      { word: "SILVER", hint: "A shiny greyish-white precious metallic element." },
+      { word: "SPRING", hint: "The season after winter, or a resilient coil of metal." },
+      { word: "SUMMER", hint: "The warmest season of the year, between spring and autumn." },
+      { word: "TRAVEL", hint: "Make a journey, typically of some length or distance." },
+      { word: "WINTER", hint: "The coldest season of the year." },
+      { word: "YELLOW", hint: "The color of ripe lemons or sunflowers." },
+      { word: "ZOMBIE", hint: "A corpse imagined to be revived by witchcraft or virus." }
     ],
     10: [
-      "BACKGROUND", "BASKETBALL", "DICTIONARY", "EVERYTHING", "FRIENDSHIP",
-      "GOVERNMENT", "LEADERSHIP", "MANAGEMENT", "NEWSPAPER", "PRODUCTION",
-      "REVOLUTION", "SUCCESSFUL", "TELEVISION", "UNIVERSITY", "VOLCANOES",
-      "ADVERTISING", "AFTERNOON", "AGREEMENT", "AUTHORITY", "BASEBALL",
-      "BEDROOMS", "BREAKFAST", "CAMPAIGN", "CHAMPION", "COMMUNITY",
-      "COMPARISON", "CONFERENCE", "CONTROLLER", "DANGEROUS", "DECISIONS",
-      "DISCOVERY", "DISCUSSION", "DOMINANCE", "EDUCATION", "ELECTION",
-      "EMPLOYMENT", "ENGINEERED", "ESTABLISH", "EXECUTIVE", "EXPRESSION",
-      "FINANCIAL", "FOUNDATION", "GENERATION", "HAPPINESS", "HISTORICAL",
-      "ILLUSTRATE", "IMPORTANCE", "INDIVIDUAL", "INFLUENCE", "INVESTMENT",
-      "JOURNALIST", "KNOWLEDGE", "LANDSCAPE", "LITERATURE", "MAINTAINED",
-      "MATHEMATICS", "MEMBERSHIP", "MUSHROOMS", "NAVIGATOR", "OBSERVATION",
-      "OPERATIONS", "PARLIAMENT", "PERCEPTION", "PHILOSOPHY", "POPULATION",
-      "POSSIBILITY", "PRESIDENT", "PROFESSION", "PROJECTION", "PSYCHOLOGY",
-      "QUALIFICATION", "RECOGNITION", "REGULATION", "RELATIONSHIP", "REPUTATION",
-      "RESTAURANT", "SCHOLARSHIP", "SECURITY", "SETTLEMENT", "SOCIOLOGICAL",
-      "STATISTICS", "STRATEGIC", "STRUCTURE", "TECHNOLOGY", "TEMPERATURE",
-      "TRADITIONAL", "UNDERSTAND", "VALIDATION", "VIBRATIONS", "VISIBILITY"
+      { word: "BACKGROUND", hint: "The area or scenery behind the main object, or a person's experience." },
+      { word: "BASKETBALL", hint: "A game played between two teams of five players who score by tossing ball." },
+      { word: "DICTIONARY", hint: "A book or electronic resource that lists words and their meanings." },
+      { word: "EVERYTHING", hint: "All things; all the things of a group or class." },
+      { word: "FRIENDSHIP", hint: "The emotions or conduct of friends; state of being friends." },
+      { word: "GOVERNMENT", hint: "The governing body of a nation, state, or community." },
+      { word: "LEADERSHIP", hint: "The action of leading a group of people or an organization." },
+      { word: "MANAGEMENT", hint: "The process of dealing with or controlling things or people." },
+      { word: "NEWSPAPER", hint: "A printed publication consisting of folded unstapled sheets containing news." },
+      { word: "PRODUCTION", hint: "The action of making or manufacturing from components or raw materials." }
     ]
   };
 
-  const VALID_DICTIONARY_5 = [...TARGET_WORDS[5]];
-  const VALID_DICTIONARY_6 = [...TARGET_WORDS[6]];
-  const VALID_DICTIONARY_10 = [...TARGET_WORDS[10]];
-
   const dictionarySet = {
-    5: new Set([...TARGET_WORDS[5], ...VALID_DICTIONARY_5]),
-    6: new Set([...TARGET_WORDS[6], ...VALID_DICTIONARY_6]),
-    10: new Set([...TARGET_WORDS[10], ...VALID_DICTIONARY_10])
+    5: new Set(WORDS_DATABASE[5].map(item => item.word)),
+    6: new Set(WORDS_DATABASE[6].map(item => item.word)),
+    10: new Set(WORDS_DATABASE[10].map(item => item.word))
   };
 
   let currentLength = 5;
   let currentRow = 0;
   let currentTile = 0;
   let targetWord = "";
+  let targetHint = "";
   let isGameOver = false;
   let isRevealing = false;
   let guesses = [];
@@ -145,12 +190,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const keyboard = document.getElementById("keyboard");
   const toast = document.getElementById("toast");
   const modal = document.getElementById("modal");
+  const hintModal = document.getElementById("hint-modal");
+  const hintContent = document.getElementById("hint-content");
 
-  // Mode Selection Listeners
   document.querySelectorAll(".mode-btn").forEach(button => {
     button.addEventListener("click", () => {
       const length = parseInt(button.dataset.length, 10);
-      button.blur(); // Remove focus outline
+      button.blur();
       startGame(length);
     });
   });
@@ -159,8 +205,10 @@ document.addEventListener("DOMContentLoaded", () => {
     currentLength = length;
     startScreen.classList.add("hidden");
     gameScreen.classList.remove("hidden");
-    document.getElementById("modal-subtitle").textContent = `Guess the ${length}-letter Wordle in 6 tries.`;
-    
+    const subtitle = document.getElementById("modal-subtitle");
+    if (subtitle) {
+      subtitle.textContent = `Guess the ${length}-letter Wordle in 6 tries.`;
+    }
     grid.className = `grid gap-1.5 w-full ${length === 10 ? "max-w-[440px]" : "max-w-[350px]"}`;
     initGame();
   }
@@ -171,8 +219,12 @@ document.addEventListener("DOMContentLoaded", () => {
     currentRow = 0;
     currentTile = 0;
 
-    const wordPool = TARGET_WORDS[currentLength];
-    targetWord = wordPool[Math.floor(Math.random() * wordPool.length)];
+    // Filter database to strictly match current length (5, 6, or 10)
+    const wordPool = (WORDS_DATABASE[currentLength] || []).filter(item => item.word.length === currentLength);
+    const selectedObj = wordPool[Math.floor(Math.random() * wordPool.length)];
+    targetWord = selectedObj.word;
+    targetHint = selectedObj.hint;
+
     guesses = Array.from({ length: 6 }, () => Array(currentLength).fill(""));
 
     grid.innerHTML = "";
@@ -210,7 +262,7 @@ document.addEventListener("DOMContentLoaded", () => {
         btn.textContent = key === "DELETE" ? "DEL" : key;
         btn.dataset.key = key;
         btn.addEventListener("click", () => {
-          btn.blur(); // Prevent virtual key from keeping focus
+          btn.blur();
           handleKeyPress(key);
         });
         row.appendChild(btn);
@@ -236,7 +288,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function addLetter(letter) {
     if (currentRow >= 6 || currentTile >= currentLength || isGameOver || isRevealing) return;
-
     guesses[currentRow][currentTile] = letter;
     const tile = document.getElementById(`tile-${currentRow}-${currentTile}`);
     if (tile) {
@@ -248,7 +299,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function deleteLetter() {
     if (currentRow >= 6 || currentTile <= 0 || isGameOver || isRevealing) return;
-
     currentTile--;
     guesses[currentRow][currentTile] = "";
     const tile = document.getElementById(`tile-${currentRow}-${currentTile}`);
@@ -258,15 +308,59 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  function submitGuess() {
+  async function isValidMeaningfulWord(word) {
+    if (dictionarySet[currentLength] && dictionarySet[currentLength].has(word)) return true;
+
+    const allSameCharRegex = new RegExp(`^([A-Z])\\1{${currentLength - 1}}$`);
+    if (allSameCharRegex.test(word)) return false;
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 1500);
+
+    try {
+      const apiPromises = [
+        fetch(`https://api.datamuse.com/words?sp=${word.toLowerCase()}&max=1`, { signal: controller.signal })
+          .then(async res => {
+            if (!res.ok) throw new Error();
+            const data = await res.json();
+            return data.length > 0 && data[0].word.toUpperCase() === word;
+          }),
+        fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${word.toLowerCase()}`, { signal: controller.signal })
+          .then(res => res.ok)
+      ];
+
+      const isValid = await Promise.any(apiPromises).catch(() => false);
+      clearTimeout(timeoutId);
+
+      if (isValid) {
+        if (dictionarySet[currentLength]) {
+          dictionarySet[currentLength].add(word);
+        }
+        return true;
+      }
+    } catch (e) {
+      clearTimeout(timeoutId);
+    }
+
+    return false;
+  }
+
+  async function submitGuess() {
     if (currentTile < currentLength) {
       triggerError("Not enough letters");
       return;
     }
 
     const guess = guesses[currentRow].join("");
-    if (/(.)\1{2,}/.test(guess) || !dictionarySet[currentLength].has(guess)) {
-      triggerError("Not in word list");
+
+    if (guess.length !== currentLength) {
+      triggerError("Not enough letters");
+      return;
+    }
+
+    const isValid = await isValidMeaningfulWord(guess);
+    if (!isValid) {
+      triggerError("Invalid word");
       return;
     }
 
@@ -310,14 +404,20 @@ document.addEventListener("DOMContentLoaded", () => {
       const keyBtn = document.querySelector(`.key[data-key="${char}"]`);
 
       setTimeout(() => {
-        tile.classList.add("flip");
-        tile.dataset.state = statuses[i];
+        if (tile) {
+          tile.classList.add("flip");
+          tile.dataset.state = statuses[i];
+        }
 
         if (keyBtn) {
-          const state = keyBtn.dataset.state;
-          if (statuses[i] === "correct") keyBtn.dataset.state = "correct";
-          else if (statuses[i] === "present" && state !== "correct") keyBtn.dataset.state = "present";
-          else if (statuses[i] === "absent" && !state) keyBtn.dataset.state = "absent";
+          const currentState = keyBtn.dataset.state;
+          if (statuses[i] === "correct") {
+            keyBtn.dataset.state = "correct";
+          } else if (statuses[i] === "present" && currentState !== "correct") {
+            keyBtn.dataset.state = "present";
+          } else if (statuses[i] === "absent" && !currentState) {
+            keyBtn.dataset.state = "absent";
+          }
         }
       }, i * 200);
     });
@@ -325,10 +425,10 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeout(() => {
       isRevealing = false;
       if (guess === targetWord) {
-        showToast(["Genius!", "Magnificent!", "Impressive!", "Splendid!", "Great!", "Phew!"][currentRow] || "Well done!");
+        showToast(`Correct word: ${targetWord}`);
         isGameOver = true;
       } else if (currentRow === 5) {
-        showToast(targetWord);
+        showToast(`Correct word: ${targetWord}`);
         isGameOver = true;
       } else {
         currentRow++;
@@ -338,29 +438,70 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function showToast(message) {
+    if (!toast) return;
     toast.textContent = message;
     toast.classList.add("show");
-    setTimeout(() => toast.classList.remove("show"), 2000);
+    setTimeout(() => toast.classList.remove("show"), 4000);
   }
 
-  // Modal & Control Handlers
-  document.getElementById("help-btn").addEventListener("click", (e) => {
-    e.currentTarget.blur();
-    modal.classList.add("open");
-  });
-  document.getElementById("close-modal").addEventListener("click", () => modal.classList.remove("open"));
-  modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+  const hintBtn = document.getElementById("hint-btn");
+  if (hintBtn) {
+    hintBtn.addEventListener("click", (e) => {
+      e.currentTarget.blur();
+      if (hintModal) {
+        hintContent.innerHTML = `<p class="text-gray-300 leading-relaxed font-medium">${targetHint}</p>`;
+        hintModal.classList.add("open");
+      }
+    });
+  }
 
-  // Restart Button - Removes focus immediately on click so Enter goes to the game
-  document.getElementById("restart-btn").addEventListener("click", (e) => {
-    e.currentTarget.blur(); 
-    initGame();
-    showToast("New Word Generated!");
-  });
+  const closeHintModal = document.getElementById("close-hint-modal");
+  if (closeHintModal) {
+    closeHintModal.addEventListener("click", () => {
+      if (hintModal) hintModal.classList.remove("open");
+    });
+  }
+
+  if (hintModal) {
+    hintModal.addEventListener("click", (e) => {
+      if (e.target === hintModal) hintModal.classList.remove("open");
+    });
+  }
+
+  const helpBtn = document.getElementById("help-btn");
+  if (helpBtn) {
+    helpBtn.addEventListener("click", (e) => {
+      e.currentTarget.blur();
+      if (modal) modal.classList.add("open");
+    });
+  }
+
+  const closeModal = document.getElementById("close-modal");
+  if (closeModal) {
+    closeModal.addEventListener("click", () => modal.classList.remove("open"));
+  }
+
+  if (modal) {
+    modal.addEventListener("click", (e) => { 
+      if (e.target === modal) modal.classList.remove("open"); 
+    });
+  }
+
+  const restartBtn = document.getElementById("restart-btn");
+  if (restartBtn) {
+    restartBtn.addEventListener("click", (e) => {
+      e.currentTarget.blur(); 
+      initGame();
+      showToast("New Word Generated!");
+    });
+  }
   
-  document.getElementById("back-btn").addEventListener("click", (e) => {
-    e.currentTarget.blur();
-    gameScreen.classList.add("hidden");
-    startScreen.classList.remove("hidden");
-  });
+  const backBtn = document.getElementById("back-btn");
+  if (backBtn) {
+    backBtn.addEventListener("click", (e) => {
+      e.currentTarget.blur();
+      gameScreen.classList.add("hidden");
+      startScreen.classList.remove("hidden");
+    });
+  }
 });

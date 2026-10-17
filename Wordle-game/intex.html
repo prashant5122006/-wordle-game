@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Wordle Game Clone</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -45,6 +43,10 @@
       <h1 class="text-2xl font-extrabold tracking-wider">WORDLE</h1>
 
       <div class="flex items-center space-x-1">
+        <!-- Hint Button on Left Side of Restart Button -->
+        <button id="hint-btn" class="p-2 text-yellow-400 hover:text-yellow-300 rounded-lg transition" title="Word Hint (Polysemy)">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3a7 7 0 00-7 7c0 2.38 1.13 4.493 2.88 5.836.438.336.702.853.702 1.401V18a1 1 0 001 1h4a1 1 0 001-1v-.763c0-.548.264-1.065.702-1.401C17.87 14.493 19 12.38 19 10a7 7 0 00-7-7z"></path></svg>
+        </button>
         <button id="restart-btn" class="p-2 text-gray-400 hover:text-white rounded-lg transition" title="Restart Game">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
         </button>
@@ -61,7 +63,7 @@
     <div id="keyboard" class="w-full flex flex-col gap-1.5 pt-2 pb-4 shrink-0"></div>
   </div>
 
-  <!-- Modal -->
+  <!-- Help Modal -->
   <div id="modal" class="modal px-4">
     <div class="modal-content max-w-sm w-full p-6 rounded-xl shadow-2xl relative space-y-4">
       <button id="close-modal" class="absolute top-4 right-4 text-gray-400 hover:text-white font-bold text-xl p-1">&times;</button>
@@ -74,6 +76,19 @@
         <li><strong class="text-color-yellow">Yellow:</strong> Letter is in the word but in the wrong spot.</li>
         <li><strong class="text-gray-400">Gray:</strong> Letter is not in the word in any spot.</li>
       </ul>
+    </div>
+  </div>
+
+  <!-- Hint Polysemy Modal -->
+  <div id="hint-modal" class="modal px-4">
+    <div class="modal-content max-w-sm w-full p-6 rounded-xl shadow-2xl relative space-y-4 max-h-[80vh] flex flex-col">
+      <button id="close-hint-modal" class="absolute top-4 right-4 text-gray-400 hover:text-white font-bold text-xl p-1">&times;</button>
+      <h2 class="text-xl font-extrabold border-b border-custom-border pb-2 flex items-center gap-2">
+        <span class="text-yellow-400">💡</span> Word Hint
+      </h2>
+      <div id="hint-content" class="text-xs text-gray-300 space-y-3 overflow-y-auto pr-1 leading-relaxed">
+        Loading hint...
+      </div>
     </div>
   </div>
 
