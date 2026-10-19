@@ -9,7 +9,7 @@ body {
   touch-action: manipulation;
 }
 
-/*Custom Utilities & Colors*/
+/* Custom Utilities & Colors */
 .border-custom-border {
   border-color: #3a3a3c;
 }
@@ -27,7 +27,7 @@ body {
   color: #b59f3b;
 }
 
-/*Mode Button Themes*/
+/* Mode Button Themes */
 .mode-btn-green {
   background-color: #538d4e;
 }
@@ -49,7 +49,7 @@ body {
   background-color: #68696a;
 }
 
-/*Game Grid Tiles & Animations*/
+/* Game Grid Tiles & Animations */
 .tile {
   width: 100%;
   aspect-ratio: 1;
@@ -113,7 +113,7 @@ body {
   40%, 80% { transform: translateX(8px); }
 }
 
-/*Virtual Keyboard*/
+/* Virtual Keyboard */
 .key {
   background-color: #818384;
   color: #ffffff;
@@ -151,7 +151,7 @@ body {
   opacity: 0.5; 
 }
 
-/*Toast Notification*/
+/* Toast Notification (For typing errors like "Not enough letters") */
 #toast {
   position: fixed;
   top: 70px;
@@ -175,18 +175,31 @@ body {
   transform: translateX(-50%) translateY(0);
 }
 
-/*Modal Dialog*/
+/* Modal Backdrop & Animations */
 .modal {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.8);
+  background: rgba(0, 0, 0, 0.75);
   z-index: 100;
   align-items: center;
   justify-content: center;
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 .modal.open {
   display: flex;
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }

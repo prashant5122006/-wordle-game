@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Wordle Game Clone</title>
+  <title>Wordle Game</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="min-h-[100dvh] flex flex-col justify-between items-center max-w-lg mx-auto px-4 py-3 select-none">
 
-  <!-- Toast Notification -->
-  <div id="toast">Not in word list</div>
+  <!-- Toast Notification (Strictly for typing warnings like "Not enough letters") -->
+  <div id="toast">Not enough letters</div>
 
   <!-- Start Screen -->
   <div id="start-screen" class="w-full h-full flex flex-col justify-center items-center my-auto text-center space-y-8 py-12">
@@ -43,8 +43,7 @@
       <h1 class="text-2xl font-extrabold tracking-wider">WORDLE</h1>
 
       <div class="flex items-center space-x-1">
-        <!-- Hint Button on Left Side of Restart Button -->
-        <button id="hint-btn" class="p-2 text-yellow-400 hover:text-yellow-300 rounded-lg transition" title="Word Hint (Polysemy)">
+        <button id="hint-btn" class="p-2 text-yellow-400 hover:text-yellow-300 rounded-lg transition" title="Word Hint">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3a7 7 0 00-7 7c0 2.38 1.13 4.493 2.88 5.836.438.336.702.853.702 1.401V18a1 1 0 001 1h4a1 1 0 001-1v-.763c0-.548.264-1.065.702-1.401C17.87 14.493 19 12.38 19 10a7 7 0 00-7-7z"></path></svg>
         </button>
         <button id="restart-btn" class="p-2 text-gray-400 hover:text-white rounded-lg transition" title="Restart Game">
@@ -79,7 +78,7 @@
     </div>
   </div>
 
-  <!-- Hint Polysemy Modal -->
+  <!-- Hint Modal -->
   <div id="hint-modal" class="modal px-4">
     <div class="modal-content max-w-sm w-full p-6 rounded-xl shadow-2xl relative space-y-4 max-h-[80vh] flex flex-col">
       <button id="close-hint-modal" class="absolute top-4 right-4 text-gray-400 hover:text-white font-bold text-xl p-1">&times;</button>
@@ -89,6 +88,39 @@
       <div id="hint-content" class="text-xs text-gray-300 space-y-3 overflow-y-auto pr-1 leading-relaxed">
         Loading hint...
       </div>
+    </div>
+  </div>
+
+  <!-- Centered Game Over / Word Reveal Box -->
+  <div id="word-reveal-modal" class="modal px-4">
+    <div class="modal-content max-w-sm w-full p-6 rounded-2xl shadow-2xl relative space-y-5 text-center border border-gray-700/60 bg-[#161718]">
+      
+      <button id="close-word-reveal" class="absolute top-3.5 right-3.5 text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg w-8 h-8 flex items-center justify-center font-bold text-lg transition">
+        &times;
+      </button>
+
+      <div id="reveal-icon" class="w-12 h-12 mx-auto rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-2xl">
+        🏆
+      </div>
+
+      <div class="space-y-3">
+        <h2 id="reveal-title" class="text-xs font-bold uppercase tracking-widest text-gray-400">Game Over</h2>
+        
+        <div class="bg-[#1e1f20] border border-emerald-500/40 rounded-xl p-4 shadow-inner space-y-1">
+          <p class="text-xs text-gray-400 font-semibold mb-1">Correct word:</p>
+          <span id="reveal-word-text" class="text-2xl font-black tracking-widest text-emerald-400 block uppercase"></span>
+        </div>
+
+        <div class="bg-[#1e1f20] border border-gray-700/50 rounded-xl p-4 text-left space-y-1">
+          <p class="text-xs text-gray-400 font-bold uppercase tracking-wider">Definition:</p>
+          <p id="reveal-definition-text" class="text-sm text-gray-200 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <button id="modal-play-again-btn" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-bold rounded-xl shadow-lg transition">
+        Play Again
+      </button>
+
     </div>
   </div>
 
