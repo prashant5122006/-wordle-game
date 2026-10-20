@@ -35,14 +35,15 @@
 
   <!-- Game Screen -->
   <div id="game-screen" class="w-full flex flex-col h-[100dvh] max-h-[850px] hidden justify-between flex-1">
-    <header class="flex items-center justify-between py-2 border-b border-custom-border mb-2 shrink-0">
-      <button id="back-btn" class="p-2 text-gray-400 hover:text-white rounded-lg transition" title="Back to Menu">
+    <header class="relative flex items-center justify-between py-2 border-b border-custom-border mb-2 shrink-0">
+      <button id="back-btn" class="p-2 text-gray-400 hover:text-white rounded-lg transition z-10" title="Back to Menu">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
       </button>
       
-      <h1 class="text-2xl font-extrabold tracking-wider">WORDLE</h1>
+      <!-- Perfectly Centered Title -->
+      <h1 class="absolute left-1/2 -translate-x-1/2 text-2xl font-extrabold tracking-wider">WORDLE</h1>
 
-      <div class="flex items-center space-x-1">
+      <div class="flex items-center space-x-1 z-10">
         <button id="hint-btn" class="p-2 text-yellow-400 hover:text-yellow-300 rounded-lg transition" title="Word Hint">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3a7 7 0 00-7 7c0 2.38 1.13 4.493 2.88 5.836.438.336.702.853.702 1.401V18a1 1 0 001 1h4a1 1 0 001-1v-.763c0-.548.264-1.065.702-1.401C17.87 14.493 19 12.38 19 10a7 7 0 00-7-7z"></path></svg>
         </button>

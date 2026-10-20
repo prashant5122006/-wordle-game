@@ -355,6 +355,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const backBtn = document.getElementById("back-btn");
   const restartBtn = document.getElementById("restart-btn");
 
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("button");
+    if (btn) btn.blur();
+  });
+
   document.querySelectorAll(".mode-btn").forEach(button => {
     button.addEventListener("click", () => {
       wordLength = parseInt(button.dataset.length);
@@ -362,13 +367,30 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  function getPlayedWordsKey(length) {
+    return `wordle_played_words_${length}`;
+  }
+
   function startGame() {
     startScreen.classList.add("hidden");
     gameScreen.classList.remove("hidden");
 
     const wordsList = WORDS_DATABASE[wordLength];
-    targetWordObj = wordsList[Math.floor(Math.random() * wordsList.length)];
+    let playedWords = JSON.parse(localStorage.getItem(getPlayedWordsKey(wordLength)) || "[]");
+
+    let availableWords = wordsList.filter(item => !playedWords.includes(item.word.toUpperCase()));
+
+    if (availableWords.length === 0) {
+      playedWords = [];
+      localStorage.setItem(getPlayedWordsKey(wordLength), JSON.stringify(playedWords));
+      availableWords = wordsList;
+    }
+
+    targetWordObj = availableWords[Math.floor(Math.random() * availableWords.length)];
     targetWord = targetWordObj.word.toUpperCase();
+
+    playedWords.push(targetWord);
+    localStorage.setItem(getPlayedWordsKey(wordLength), JSON.stringify(playedWords));
 
     currentTry = 0;
     currentTile = 0;
@@ -383,6 +405,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function setupGrid() {
     grid.innerHTML = "";
     grid.style.gridTemplateColumns = `repeat(${wordLength}, minmax(0, 1fr))`;
+    grid.style.gridTemplateRows = `repeat(${maxTries}, minmax(0, 1fr))`;
 
     for (let i = 0; i < maxTries * wordLength; i++) {
       const tile = document.createElement("div");
@@ -406,10 +429,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
       rowKeys.forEach(key => {
         const keyBtn = document.createElement("button");
+        keyBtn.type = "button";
         keyBtn.textContent = key === "DELETE" ? "DEL" : key;
         keyBtn.className = `key ${key.length > 1 ? "wide" : ""}`;
         keyBtn.setAttribute("data-key", key);
-        keyBtn.addEventListener("click", () => handleKeyPress(key));
+        keyBtn.addEventListener("click", () => {
+          keyBtn.blur();
+          handleKeyPress(key);
+        });
         rowDiv.appendChild(keyBtn);
       });
 
@@ -469,13 +496,69 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  function checkGuess() {
+  async function checkGuess() {
     let currentGuess = "";
     const rowStart = currentTry * wordLength;
 
     for (let i = 0; i < wordLength; i++) {
       const tile = document.getElementById(`tile-${rowStart + i}`);
       if (tile) currentGuess += tile.textContent;
+    }
+
+    const allSameLetter = currentGuess.split("").every(letter => letter === currentGuess[0]);
+    if (allSameLetter) {
+      showToast("Repeated letters not allowed");
+      shakeRow();
+      return;
+    }
+
+    for (let t = 0; t < currentTry; t++) {
+      let previousGuess = "";
+      for (let i = 0; i < wordLength; i++) {
+        const tile = document.getElementById(`tile-${t * wordLength + i}`);
+        if (tile) previousGuess += tile.textContent;
+      }
+      if (previousGuess === currentGuess) {
+        showToast("Already guessed!");
+        shakeRow();
+        return;
+      }
+    }
+
+    // 1. Check local database first
+    let isValidWord = WORDS_DATABASE[wordLength].some(item => item.word === currentGuess);
+
+    // 2. If not local, verify using multiple online dictionaries silently in the background
+    if (!isValidWord) {
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 2500);
+
+        const datamusePromise = fetch(`https://api.datamuse.com/words?sp=${currentGuess.toLowerCase()}&max=1`, { signal: controller.signal })
+          .then(async res => {
+            if (!res.ok) throw new Error();
+            const data = await res.json();
+            return data.length > 0 && data[0].word.toUpperCase() === currentGuess;
+          })
+          .catch(() => false);
+
+        const freeDictPromise = fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${currentGuess.toLowerCase()}`, { signal: controller.signal })
+          .then(res => res.ok)
+          .catch(() => false);
+
+        const results = await Promise.all([datamusePromise, freeDictPromise]);
+        clearTimeout(timeoutId);
+
+        isValidWord = results[0] || results[1];
+      } catch (error) {
+        console.error("Dictionary API error:", error);
+      }
+    }
+
+    if (!isValidWord) {
+      showToast("Not in word list");
+      shakeRow();
+      return;
     }
 
     const targetArr = targetWord.split("");
