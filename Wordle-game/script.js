@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const WORDS_DATABASE = {
-    5: [ 
-       { word: "SOUND", hint: "Vibrations traveling through air, or showing solid judgment/health." },
+    5: [
+      { word: "SOUND", hint: "Vibrations traveling through air, or showing solid judgment/health." },
       { word: "PILLS", hint: "Small solid masses of medicine taken by mouth." },
       { word: "APPLE", hint: "A round edible fruit with red, green, or yellow skin." },
       { word: "BEACH", hint: "A pebbly or sandy shore by the ocean or lake." },
@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
       { word: "SMILE", hint: "A pleased expression on the face with upturned mouth corners." },
       { word: "SPACE", hint: "A continuous area or expanse, or the physical universe beyond Earth." },
       { word: "STONE", hint: "Hard solid non-metallic mineral matter, or a unit of weight." },
-      { word: "TABLE", hint: "A piece of furniture with a flat top, or a grid of data." },
+      { word: "TABLE", hint: "A piece of furniture with a flat top and one or more legs, providing a level surface on which to place things." },
       { word: "TRAIN", hint: "A series of connected railway cars, or to teach/exercise." },
       { word: "WATER", hint: "A transparent, odorless liquid forming seas, lakes, and rain." },
       { word: "WORLD", hint: "The Earth with all its countries, inhabitants, and natural features." },
@@ -47,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
       { word: "LEMON", hint: "A yellow oval citrus fruit, or a defective product." },
       { word: "MOUSE", hint: "A small rodent, or a hand-held computer input device." },
       { word: "HAPPY", hint: "Feeling or showing pleasure, contentment, or joy." },
-      { word: "SWEET", hint: "Having the pleasant taste of sugar, or charming and endearing." },
+      { word: "SWEET", hint: "Having the pleasant taste characteristic of sugar or honey; not salt, sour, or bitter." },
       { word: "MANGO", hint: "A fleshy yellowish-red tropical fruit with a hard stone." },
       { word: "BERRY", hint: "A small juicy fleshy fruit without a stone." },
       { word: "MELON", hint: "A large round fruit with sweet juicy flesh and many seeds." },
@@ -289,7 +289,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ARROW: "A weapon consisting of a shaft with a pointed tip, shot from a bow.",
     BLOOM: "A flower, especially one cultivated for its ornamental value.",
     CHIEF: "A leader or ruler of a group, organization, or tribe.",
-    FROST: "A deposit of small white ice crystals formed on the ground or other surfaces when the temperature falls below freezing.",
+    FROST: "A deposit of small white ice crystals formed on ground or other surfaces when the temperature falls below freezing.",
     ROYAL: "Having the status of a king or queen or a member of their family.",
     ACTION: "The fact or process of doing something, typically to achieve an aim.",
     BEAUTY: "A combination of qualities, such as shape, color, or form, that pleases the aesthetic senses.",
@@ -304,7 +304,7 @@ document.addEventListener("DOMContentLoaded", () => {
     KNIGHT: "A man served as a mounted soldier in armor in the Middle Ages.",
     LEMONS: "Yellow oval citrus fruits with thick skins and fragrant, acidic juice.",
     MARKET: "A regular gathering of people for the purchase and sale of provisions, livestock, and other commodities.",
-    NATURE: "The physical world collectively, including plants, animals, the landscape, and other features of the earth.",
+    NATURE: "The physical world collectively including plants, animals, the landscape, and other features of the earth.",
     ORANGE: "A round juicy citrus fruit with a tough bright reddish-yellow rind.",
     PLANET: "A celestial body moving in an elliptical orbit around a star.",
     RECORD: "A thing constituting a piece of evidence about the past, or a sound recording.",
@@ -328,6 +328,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let currentTry = 0;
   let currentTile = 0;
   let isGameOver = false;
+  let isCheckingGuess = false;
 
   const startScreen = document.getElementById("start-screen");
   const gameScreen = document.getElementById("game-screen");
@@ -387,7 +388,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     targetWordObj = availableWords[Math.floor(Math.random() * availableWords.length)];
-    targetWord = targetWordObj.word.toUpperCase();
+    targetWord = targetWordObj.word.toUpperCase().replace(/[^A-Z]/g, "");
 
     playedWords.push(targetWord);
     localStorage.setItem(getPlayedWordsKey(wordLength), JSON.stringify(playedWords));
@@ -395,6 +396,7 @@ document.addEventListener("DOMContentLoaded", () => {
     currentTry = 0;
     currentTile = 0;
     isGameOver = false;
+    isCheckingGuess = false;
 
     if (wordRevealModal) wordRevealModal.classList.remove("open");
 
@@ -444,7 +446,42 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  function compactCurrentRow() {
+    const rowStart = currentTry * wordLength;
+    const letters = [];
+
+    for (let i = 0; i < wordLength; i++) {
+      const tile = document.getElementById(`tile-${rowStart + i}`);
+      const val = tile ? tile.textContent.trim().toUpperCase() : "";
+      if (/^[A-Z]$/.test(val)) {
+        letters.push(val);
+      }
+    }
+
+    for (let i = 0; i < wordLength; i++) {
+      const tile = document.getElementById(`tile-${rowStart + i}`);
+      if (tile) {
+        if (letters[i]) {
+          tile.textContent = letters[i];
+          tile.setAttribute("data-state", "filled");
+        } else {
+          tile.textContent = "";
+          tile.removeAttribute("data-state");
+        }
+      }
+    }
+
+    currentTile = letters.length;
+    return letters.length;
+  }
+
   document.addEventListener("keydown", (e) => {
+    if (e.code === "Space" || e.key === " " || e.keyCode === 32 || /\s/.test(e.key)) {
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
+
     const key = e.key.toUpperCase();
 
     if (key === "ESCAPE") {
@@ -454,9 +491,10 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    if (isGameOver) return;
+    if (isGameOver || isCheckingGuess) return;
 
     if (key === "ENTER") {
+      e.preventDefault();
       handleKeyPress("ENTER");
     } else if (key === "BACKSPACE" || key === "DELETE") {
       handleKeyPress("DELETE");
@@ -466,47 +504,64 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   function handleKeyPress(key) {
-    if (isGameOver) return;
+    if (isGameOver || isCheckingGuess) return;
+    if (!key || key === " " || /\s/.test(key)) return;
+
+    const filledCount = compactCurrentRow();
 
     if (key === "DELETE") {
-      if (currentTile > 0) {
-        currentTile--;
-        const tileIndex = currentTry * wordLength + currentTile;
-        const tile = document.getElementById(`tile-${tileIndex}`);
+      if (filledCount > 0) {
+        const lastIndex = currentTry * wordLength + (filledCount - 1);
+        const tile = document.getElementById(`tile-${lastIndex}`);
         if (tile) {
           tile.textContent = "";
           tile.removeAttribute("data-state");
         }
+        currentTile = filledCount - 1;
       }
     } else if (key === "ENTER") {
-      if (currentTile === wordLength) {
+      if (filledCount === wordLength) {
         checkGuess();
       } else {
         showToast("Not enough letters");
         shakeRow();
       }
-    } else if (currentTile < wordLength) {
-      const tileIndex = currentTry * wordLength + currentTile;
+    } else if (/^[A-Z]$/.test(key) && filledCount < wordLength) {
+      const tileIndex = currentTry * wordLength + filledCount;
       const tile = document.getElementById(`tile-${tileIndex}`);
       if (tile) {
         tile.textContent = key;
         tile.setAttribute("data-state", "filled");
-        currentTile++;
+        currentTile = filledCount + 1;
       }
     }
   }
 
   async function checkGuess() {
-    let currentGuess = "";
+    if (isCheckingGuess || isGameOver) return;
+
     const rowStart = currentTry * wordLength;
+    const rowTiles = [];
 
     for (let i = 0; i < wordLength; i++) {
       const tile = document.getElementById(`tile-${rowStart + i}`);
-      if (tile) currentGuess += tile.textContent;
+      const char = tile ? tile.textContent : "";
+      rowTiles.push(char);
     }
+
+    if (rowTiles.length !== wordLength || rowTiles.some(ch => ch === "" || /\s/.test(ch) || !/^[A-Z]$/.test(ch))) {
+      showToast("No empty boxes or gaps allowed");
+      shakeRow();
+      return;
+    }
+
+    isCheckingGuess = true;
+
+    const currentGuess = rowTiles.join("");
 
     const allSameLetter = currentGuess.split("").every(letter => letter === currentGuess[0]);
     if (allSameLetter) {
+      isCheckingGuess = false;
       showToast("Repeated letters not allowed");
       shakeRow();
       return;
@@ -519,6 +574,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (tile) previousGuess += tile.textContent;
       }
       if (previousGuess === currentGuess) {
+        isCheckingGuess = false;
         showToast("Already guessed!");
         shakeRow();
         return;
@@ -538,7 +594,11 @@ document.addEventListener("DOMContentLoaded", () => {
           .then(async res => {
             if (!res.ok) throw new Error();
             const data = await res.json();
-            return data.length > 0 && data[0].word.toUpperCase() === currentGuess;
+            return (
+              data.length > 0 &&
+              /^[A-Z]+$/.test(data[0].word.toUpperCase()) &&
+              data[0].word.toUpperCase() === currentGuess
+            );
           })
           .catch(() => false);
 
@@ -556,6 +616,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (!isValidWord) {
+      isCheckingGuess = false;
       showToast("Not in word list");
       shakeRow();
       return;
@@ -606,13 +667,16 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeout(() => {
       if (currentGuess === targetWord) {
         isGameOver = true;
+        isCheckingGuess = false;
         showWordRevealModal(true);
       } else if (currentTry === maxTries - 1) {
         isGameOver = true;
+        isCheckingGuess = false;
         showWordRevealModal(false);
       } else {
         currentTry++;
         currentTile = 0;
+        isCheckingGuess = false;
       }
     }, wordLength * 250 + 100);
   }
