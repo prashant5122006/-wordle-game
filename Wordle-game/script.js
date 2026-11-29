@@ -1,7 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   const WORDS_DATABASE = {
     5: [
-      { word: "SOUND", hint: "Vibrations traveling through air, or showing solid judgment/health." },
       { word: "PILLS", hint: "Small solid masses of medicine taken by mouth." },
       { word: "APPLE", hint: "A round edible fruit with red, green, or yellow skin." },
       { word: "BEACH", hint: "A pebbly or sandy shore by the ocean or lake." },
